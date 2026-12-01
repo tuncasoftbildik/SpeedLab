@@ -4,13 +4,12 @@ import SwiftUI
 struct SpeedEntry: TimelineEntry {
     let date: Date
     let snapshot: WidgetSnapshot?
-    let isPro: Bool
     let recent: [Double]
 }
 
 struct SpeedProvider: TimelineProvider {
     func placeholder(in context: Context) -> SpeedEntry {
-        SpeedEntry(date: Date(), snapshot: nil, isPro: false, recent: [])
+        SpeedEntry(date: Date(), snapshot: nil, recent: [])
     }
     func getSnapshot(in context: Context, completion: @escaping (SpeedEntry) -> Void) {
         completion(currentEntry())
@@ -20,7 +19,7 @@ struct SpeedProvider: TimelineProvider {
     }
     private func currentEntry() -> SpeedEntry {
         let store = SharedStore()
-        return SpeedEntry(date: Date(), snapshot: store.loadSnapshot(), isPro: store.isPro(), recent: store.recentDownloads())
+        return SpeedEntry(date: Date(), snapshot: store.loadSnapshot(), recent: store.recentDownloads())
     }
 }
 
@@ -44,13 +43,11 @@ struct SpeedLabWidgetEntryView: View {
             content
         }
         .modifier(WidgetBackground())
-        .widgetURL(URL(string: entry.isPro ? "speedlab://open" : "speedlab://pro"))
+        .widgetURL(URL(string: "speedlab://open"))
     }
 
     @ViewBuilder private var content: some View {
-        if !entry.isPro {
-            upsell
-        } else if let snap = entry.snapshot {
+        if let snap = entry.snapshot {
             switch family {
             case .systemSmall:  small(snap)
             case .systemLarge:  large(snap)
@@ -59,22 +56,6 @@ struct SpeedLabWidgetEntryView: View {
         } else {
             empty
         }
-    }
-
-    private var upsell: some View {
-        VStack(spacing: 8) {
-            Image(systemName: "crown.fill")
-                .font(.system(size: 30))
-                .foregroundStyle(LinearGradient.npMain)
-            Text(loc.t("widget_pro_title"))
-                .font(.system(size: 18, weight: .bold))
-                .foregroundColor(.white)
-            Text(loc.t("widget_pro_sub"))
-                .font(.system(size: 12))
-                .foregroundColor(.npBrandTextSecondary)
-                .multilineTextAlignment(.center)
-        }
-        .padding()
     }
 
     private var empty: some View {

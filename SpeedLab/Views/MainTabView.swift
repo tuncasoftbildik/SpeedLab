@@ -2,7 +2,6 @@ import SwiftUI
 
 struct MainTabView: View {
     @StateObject private var localization = LocalizationService.shared
-    @EnvironmentObject var storeVM: StoreViewModel
 
     var body: some View {
         VStack(spacing: 0) {
@@ -34,12 +33,9 @@ struct MainTabView: View {
             .tint(.npCyan)
             .id(localization.currentLanguage)
 
-            // Banner reklam (Pro kullanıcılara gösterme)
-            if !storeVM.isPro {
-                BannerAdView()
-                    .frame(height: 50)
-                    .background(Color.npBackground)
-            }
+            BannerAdView()
+                .frame(height: 50)
+                .background(Color.npBackground)
         }
     }
 }

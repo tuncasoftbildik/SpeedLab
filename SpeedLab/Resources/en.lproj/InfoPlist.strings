@@ -1,0 +1,2 @@
+"NSLocationWhenInUseUsageDescription" = "Location permission is needed to show the name (SSID) of the WiFi network you are connected to in your test results. Your location is not stored or shared.";
+"NSUserTrackingUsageDescription" = "Your permission helps show ads that are more relevant to you. If you decline, you'll still see ads but they won't be personalized.";

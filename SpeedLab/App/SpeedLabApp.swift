@@ -6,12 +6,10 @@ struct SpeedLabApp: App {
     @StateObject private var speedTestVM = SpeedTestViewModel()
     @StateObject private var wifiVM = WiFiViewModel()
     @StateObject private var historyVM = HistoryViewModel()
-    @StateObject private var storeVM = StoreViewModel()
     @AppStorage("hasSeenOnboarding") private var hasSeenOnboarding = false
     @AppStorage(AppearanceSetting.storageKey) private var appearance = AppearanceSetting.system.rawValue
     @Environment(\.scenePhase) private var scenePhase
     @State private var attCompleted = false
-    @State private var showWidgetPaywall = false
 
     var body: some Scene {
         WindowGroup {
@@ -21,7 +19,6 @@ struct SpeedLabApp: App {
                         .environmentObject(speedTestVM)
                         .environmentObject(wifiVM)
                         .environmentObject(historyVM)
-                        .environmentObject(storeVM)
                 } else {
                     OnboardingView()
                 }
@@ -34,12 +31,6 @@ struct SpeedLabApp: App {
                 if newPhase == .active {
                     Task { await requestATTAndConfigureAds() }
                 }
-            }
-            .onOpenURL { url in
-                if url.host == "pro" { showWidgetPaywall = true }
-            }
-            .sheet(isPresented: $showWidgetPaywall) {
-                ProUpgradeSheet().environmentObject(storeVM)
             }
         }
     }
@@ -63,6 +54,5 @@ struct SpeedLabApp: App {
         _ = await TrackingManager.requestAuthorizationIfNeeded()
         AdManager.shared.configure()
         AdManager.shared.loadInterstitial()
-        AdManager.shared.loadRewarded()
     }
 }

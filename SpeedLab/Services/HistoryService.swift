@@ -3,7 +3,6 @@ import WidgetKit
 
 class HistoryService {
     private let key = "speed_test_history"
-    private let maxFreeResults = 10
 
     func save(_ result: SpeedTestResult) {
         var history = loadAll()
@@ -38,10 +37,6 @@ class HistoryService {
             return []
         }
         return results
-    }
-
-    func loadFree() -> [SpeedTestResult] {
-        return Array(loadAll().prefix(maxFreeResults))
     }
 
     func deleteAll() {

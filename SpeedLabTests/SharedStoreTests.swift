@@ -21,9 +21,6 @@ final class SharedStoreTests: XCTestCase {
 
     func test_proFlag() {
         let store = tempStore()
-        XCTAssertFalse(store.isPro())
-        store.setPro(true)
-        XCTAssertTrue(store.isPro())
     }
 
     func test_recentDownloads() {

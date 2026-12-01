@@ -4,7 +4,6 @@ import SwiftUI
 /// test bitince kayarak gelen bağlamlı sonuç kartları, ağ bilgisi ve paylaşım.
 struct SpeedTestView: View {
     @EnvironmentObject var vm: SpeedTestViewModel
-    @EnvironmentObject var storeVM: StoreViewModel
     @EnvironmentObject var historyVM: HistoryViewModel
     @StateObject private var loc = LocalizationService.shared
     @State private var showShareFormatDialog = false
