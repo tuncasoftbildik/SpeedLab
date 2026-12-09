@@ -155,7 +155,7 @@ class SpeedTestViewModel: ObservableObject {
         historyService.save(result)
         isRunning = false
 
-        // İbre son değerde bekler → kartlar kayar → interstitial (Pro hariç); yeni dokunuş gelirse iptal.
+        // İbre son değerde bekler → kartlar kayar → interstitial (sıklık sınırlı); yeni dokunuş gelirse iptal.
         await finishPresentation(runID: myRun)
     }
 

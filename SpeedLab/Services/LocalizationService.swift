@@ -88,7 +88,6 @@ class LocalizationService: ObservableObject {
         "filter_all": ["tr": "Tümü", "en": "All"],
         "filter_wifi": ["tr": "WiFi", "en": "WiFi"],
         "filter_cellular": ["tr": "Hücresel", "en": "Cellular"],
-        "free_chart_note": ["tr": "Son 3 test · Pro ile tüm geçmiş", "en": "Last 3 tests · full history with Pro"],
         "export": ["tr": "Dışa aktar", "en": "Export"],
 
         // Dışa aktarma
@@ -132,8 +131,6 @@ class LocalizationService: ObservableObject {
         "jitter": ["tr": "Jitter", "en": "Jitter"],
 
         // Widget
-        "widget_pro_title": ["tr": "SpeedLab Pro", "en": "SpeedLab Pro"],
-        "widget_pro_sub": ["tr": "Hız sonuçlarını ana ekranında gör", "en": "See your speeds on the Home Screen"],
         "widget_empty": ["tr": "İlk testini çalıştır", "en": "Run your first test"],
         "widget_recent": ["tr": "Son testler", "en": "Recent"],
 
@@ -173,39 +170,18 @@ class LocalizationService: ObservableObject {
         "delete_confirm": ["tr": "Tüm geçmiş silinsin mi?", "en": "Delete all history?"],
         "cancel": ["tr": "İptal", "en": "Cancel"],
         "delete": ["tr": "Sil", "en": "Delete"],
-        "unlock_title": ["tr": "Pro özelliklerini aç", "en": "Unlock Pro features"],
-        "unlock_message": ["tr": "Kısa bir video izle, tam geçmiş, Hafta/Ay grafiği ve CSV/PDF dışa aktarma 24 saat açık kalsın.", "en": "Watch a short video to unlock full history, Week/Month charts and CSV/PDF export for 24 hours."],
-        "unlock_watch_ad": ["tr": "Video izle · 24 saat ücretsiz", "en": "Watch video · free for 24h"],
-        "unlock_go_pro": ["tr": "Pro'ya geç (reklamsız)", "en": "Go Pro (no ads)"],
-        "unlock_short": ["tr": "24 saat aç", "en": "Unlock 24h"],
-        "reward_active": ["tr": "Pro özellikleri açık · {h} sa kaldı", "en": "Pro features unlocked · {h}h left"],
-        "ad_unavailable": ["tr": "Şu an video yok, biraz sonra tekrar dene.", "en": "No video available right now, try again shortly."],
-        "ok": ["tr": "Tamam", "en": "OK"],
-        "pro_limit": ["tr": "Ücretsiz sürümde son 10 test görünür", "en": "Free version shows last 10 tests"],
 
         // Settings
         "settings": ["tr": "Ayarlar", "en": "Settings"],
         "language": ["tr": "Dil", "en": "Language"],
-        "pro_version": ["tr": "Pro Sürüm", "en": "Pro Version"],
-        "upgrade_pro": ["tr": "Pro'ya Yükselt", "en": "Upgrade to Pro"],
-        "restore_purchases": ["tr": "Satın Alımları Geri Yükle", "en": "Restore Purchases"],
-        "redeem_code": ["tr": "Promosyon Kodu Kullan", "en": "Redeem Code"],
-        "pro_features": ["tr": "Pro Özellikleri", "en": "Pro Features"],
-        "feature_no_ads": ["tr": "Reklamsız deneyim", "en": "Ad-free experience"],
-        "feature_unlimited_history": ["tr": "Sınırsız test geçmişi", "en": "Unlimited test history"],
-        "feature_export": ["tr": "CSV / PDF dışa aktarma", "en": "CSV / PDF export"],
-        "benefit_no_ads_sub": ["tr": "Banner ve geçiş reklamları kalkar", "en": "No banner or interstitial ads"],
-        "benefit_history_sub": ["tr": "Tüm kayıtlar, hafta ve ay grafiği", "en": "All records, week and month charts"],
-        "benefit_export_sub": ["tr": "Tablo ve rapor olarak paylaş", "en": "Share as table or report"],
-        "feature_widget": ["tr": "Ana ekran widget", "en": "Home screen widget"],
-        "monthly": ["tr": "Aylık", "en": "Monthly"],
-        "yearly": ["tr": "Yıllık", "en": "Yearly"],
         "version": ["tr": "Sürüm", "en": "Version"],
         "rate_app": ["tr": "Uygulamayı Değerlendir", "en": "Rate App"],
         "privacy_policy": ["tr": "Gizlilik Politikası", "en": "Privacy Policy"],
         "terms": ["tr": "Kullanım Koşulları", "en": "Terms of Use"],
         "about": ["tr": "Hakkında", "en": "About"],
         "made_by": ["tr": "ViaLab tarafından geliştirildi", "en": "Developed by ViaLab"],
+        "report_ad": ["tr": "Uygunsuz Reklam Bildir", "en": "Report an Inappropriate Ad"],
+        "ad_privacy_choices": ["tr": "Reklam Gizlilik Seçenekleri", "en": "Ad Privacy Choices"],
 
     ]
 }

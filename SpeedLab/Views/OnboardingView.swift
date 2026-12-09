@@ -12,8 +12,8 @@ struct OnboardingView: View {
 
         ("wifi", [.npBlue, .npCyan],
          "WiFi Analizi", "WiFi Analysis",
-         "Bağlı olduğun ağın detaylı bilgilerini gör.\nSinyal gücü, IP adresi ve servis sağlayıcı.",
-         "See detailed info about your connected network.\nSignal strength, IP address and ISP."),
+         "Bağlı olduğun ağın detaylı bilgilerini gör.\nBağlantı sağlığı, IP adresi ve servis sağlayıcı.",
+         "See detailed info about your connected network.\nConnection health, IP address and ISP."),
 
         ("chart.line.uptrend.xyaxis", [.npCyan, .npGreen],
          "Geçmişi Takip Et", "Track History",

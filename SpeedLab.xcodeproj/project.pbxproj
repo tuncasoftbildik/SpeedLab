@@ -22,6 +22,7 @@
 		33DA9BA36AFCFC7591B89B20 /* ShareCardFormat.swift in Sources */ = {isa = PBXBuildFile; fileRef = 387C7A6E6511BABBBF0C71B9 /* ShareCardFormat.swift */; };
 		36B86CE4560ECF77C1BFC50D /* Color+Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C27738C78B658E05497DC27 /* Color+Theme.swift */; };
 		396D839EE5B6EA849D24C468 /* ShareSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 280154D58F381655103C304D /* ShareSheet.swift */; };
+		3A4396E80487D0BBF01AFC5E /* GoogleUserMessagingPlatform in Frameworks */ = {isa = PBXBuildFile; productRef = AD61F429EBE2B7AF58C53748 /* GoogleUserMessagingPlatform */; };
 		3AC0676622F705E36EE67DEB /* SpeedTestViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A011E188A363CC94B10F9E50 /* SpeedTestViewModel.swift */; };
 		3E2A36985B422368911E5B3A /* SharedStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56741D3B4B75B5AF42C0FA9B /* SharedStore.swift */; };
 		40FC0606F8668B710620537B /* BannerAdView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0848AEBDA39CB54E1B9D1A47 /* BannerAdView.swift */; };
@@ -193,6 +194,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				94F15B6CBE415D0B5EB3EF59 /* GoogleMobileAds in Frameworks */,
+				3A4396E80487D0BBF01AFC5E /* GoogleUserMessagingPlatform in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -460,6 +462,7 @@
 			name = SpeedLab;
 			packageProductDependencies = (
 				98301A010E467192804CD196 /* GoogleMobileAds */,
+				AD61F429EBE2B7AF58C53748 /* GoogleUserMessagingPlatform */,
 			);
 			productName = SpeedLab;
 			productReference = 2F0BDCDBD391C5D052115019 /* SpeedLab.app */;
@@ -498,6 +501,7 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				AC87BB25DA97AD66C9B71443 /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */,
+				2DD36D103B45EDB85692E96F /* XCRemoteSwiftPackageReference "swift-package-manager-google-user-messaging-platform" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = EF0911731BFF502FCD76125F /* Products */;
@@ -796,7 +800,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 17;
+				CURRENT_PROJECT_VERSION = 18;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = ZCPND5K7H5;
 				ENABLE_NS_ASSERTIONS = NO;
@@ -856,7 +860,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 17;
+				CURRENT_PROJECT_VERSION = 18;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = ZCPND5K7H5;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -930,6 +934,14 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
+		2DD36D103B45EDB85692E96F /* XCRemoteSwiftPackageReference "swift-package-manager-google-user-messaging-platform" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/googleads/swift-package-manager-google-user-messaging-platform.git";
+			requirement = {
+				kind = exactVersion;
+				version = 2.7.0;
+			};
+		};
 		AC87BB25DA97AD66C9B71443 /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/googleads/swift-package-manager-google-mobile-ads";
@@ -945,6 +957,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = AC87BB25DA97AD66C9B71443 /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */;
 			productName = GoogleMobileAds;
+		};
+		AD61F429EBE2B7AF58C53748 /* GoogleUserMessagingPlatform */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 2DD36D103B45EDB85692E96F /* XCRemoteSwiftPackageReference "swift-package-manager-google-user-messaging-platform" */;
+			productName = GoogleUserMessagingPlatform;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

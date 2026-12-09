@@ -1,9 +1,10 @@
 import SwiftUI
-import StoreKit
 
 enum AppLinks {
     static let privacyURL = URL(string: "https://bot.tuncabildik.online/privacy/speedlab.html")!
     static let termsURL = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!
+    static let writeReviewURL = URL(string: "https://apps.apple.com/app/id6761667861?action=write-review")!
+    static let reportAdURL = URL(string: "mailto:info@viagotransfer.com?subject=SpeedLab%20-%20Uygunsuz%20reklam%20bildirimi%20%2F%20Inappropriate%20ad%20report")!
 }
 
 struct SettingsView: View {
@@ -84,8 +85,17 @@ struct SettingsView: View {
                         SettingsSectionHeader(title: loc.t("about"))
 
                         SettingsButton(icon: "star.fill", label: loc.t("rate_app"), color: .npOrange) {
-                            if let scene = UIApplication.shared.connectedScenes.first as? UIWindowScene {
-                                SKStoreReviewController.requestReview(in: scene)
+                            openURL(AppLinks.writeReviewURL)
+                        }
+                        Divider().background(Color.npBorder).padding(.leading, 54)
+
+                        SettingsButton(icon: "exclamationmark.bubble.fill", label: loc.t("report_ad"), color: .npRed) {
+                            openURL(AppLinks.reportAdURL)
+                        }
+                        if AdManager.shared.privacyOptionsRequired {
+                            Divider().background(Color.npBorder).padding(.leading, 54)
+                            SettingsButton(icon: "hand.raised.fill", label: loc.t("ad_privacy_choices"), color: .npBlue) {
+                                Task { await AdManager.shared.presentPrivacyOptions() }
                             }
                         }
                         Divider().background(Color.npBorder).padding(.leading, 54)

@@ -35,7 +35,7 @@ struct SpeedLabApp: App {
         }
     }
 
-    /// Ensures the ATT prompt is shown before AdMob is initialized.
+    /// UMP consent → ATT prompt → AdMob start; ads load only after this.
     /// Apple requires the app to be foreground-active; we additionally
     /// delay slightly so the window has finished presenting (otherwise
     /// iOS can silently suppress the prompt on cold launches).
@@ -51,8 +51,6 @@ struct SpeedLabApp: App {
         guard UIApplication.shared.applicationState == .active else { return }
 
         attCompleted = true
-        _ = await TrackingManager.requestAuthorizationIfNeeded()
-        AdManager.shared.configure()
-        AdManager.shared.loadInterstitial()
+        await AdManager.shared.startAdsFlow()
     }
 }

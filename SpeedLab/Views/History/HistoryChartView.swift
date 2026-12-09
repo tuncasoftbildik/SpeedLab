@@ -5,7 +5,7 @@ import Charts
 struct HistoryChartView: View {
     let results: [SpeedTestResult]
     var height: CGFloat = 160
-    /// Eksen ve etiketler gizli (Pro fayda kartı gibi küçük yerler için).
+    /// Eksen ve etiketler gizli (küçük önizleme alanları için).
     var compact: Bool = false
     @StateObject private var loc = LocalizationService.shared
 

@@ -1,7 +1,7 @@
 import Foundation
 import UIKit
 
-/// Geçmişi CSV ve PDF olarak dışa aktarır (Pro).
+/// Geçmişi CSV ve PDF olarak dışa aktarır.
 enum ExportService {
     static let csvHeader = "date,connection,ssid,carrier,download_mbps,upload_mbps,ping_ms,jitter_ms,ip"
 

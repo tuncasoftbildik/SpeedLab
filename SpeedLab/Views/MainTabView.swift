@@ -2,6 +2,7 @@ import SwiftUI
 
 struct MainTabView: View {
     @StateObject private var localization = LocalizationService.shared
+    @ObservedObject private var ads = AdManager.shared
 
     var body: some View {
         VStack(spacing: 0) {
@@ -33,9 +34,11 @@ struct MainTabView: View {
             .tint(.npCyan)
             .id(localization.currentLanguage)
 
-            BannerAdView()
-                .frame(height: 50)
-                .background(Color.npBackground)
+            if ads.adsReady {
+                BannerAdView()
+                    .frame(height: 50)
+                    .background(Color.npBackground)
+            }
         }
     }
 }
