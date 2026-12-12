@@ -1,11 +1,11 @@
 {
   "locale": "fr-FR",
-  "name": "Test de Débit Internet & WiFi",
+  "name": "SpeedLab : Test Débit & WiFi",
   "subtitle": "Vitesse, ping et réseau 5G",
   "keywords": "connexion,mesure,mbps,fibre,adsl,box,latence,jitter,gigue,téléchargement,4g,lte,bande,passante",
   "promotionalText": "Débit descendant, montant, ping et gigue en un geste. Voyez tout de suite si votre connexion suit pour la 4K, les appels vidéo et le jeu. Gratuit, sans compte.",
   "description": "Votre connexion est-elle vraiment rapide ? Mesurez le débit descendant et montant, le ping et la gigue en un geste, et voyez tout de suite si cela suffit pour vos usages.\n\nTEST DE DÉBIT\n• Débit descendant et montant (Mbit/s), ping, gigue (jitter) et perte de paquets\n• Graphique en direct et compteur façon cockpit de 0 à plus de 1000 Mbit/s\n• Ce que signifie votre résultat : musique et navigation, vidéo HD et 4K, télétravail, appels vidéo, jeu en ligne\n• Comparaison avec la moyenne de vos 10 derniers tests\n• Partagez le résultat en carte carrée ou au format story, avec QR code\n\nWI-FI ET RÉSEAU\n• Nom du réseau (SSID) et BSSID\n• Type de connexion : Wi-Fi, données mobiles (5G, LTE, 3G) ou filaire\n• IP locale, IP publique et votre fournisseur d'accès\n• État de la connexion d'après votre dernier test : ping et gigue en un coup d'œil\n\nHISTORIQUE ET RAPPORTS\n• Historique illimité avec graphiques par jour, semaine et mois\n• Filtrez par Wi-Fi, données mobiles ou opérateur\n• Balayez pour supprimer ; exportez tout en CSV ou une période en PDF\n\nET AUSSI\n• Widget d'écran d'accueil en petit, moyen et grand format\n• Thème sombre, clair ou système\n• Retour haptique\n\n100 % GRATUIT\nToutes les fonctions sont ouvertes à tous. L'application est financée par la publicité : sans inscription, sans abonnement, sans compte.\n\nL'interface de l'application est en anglais et en turc.\n\nConditions d'utilisation (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
-  "whatsNew": "Améliorations de la stabilité et des performances.",
+  "whatsNew": "• Nouvelle carte de partage : partagez votre résultat avec une carte prête pour Instagram et un QR code\n• Widget amélioré : indique précisément quand votre dernier test a eu lieu\n• Noms des fournisseurs d'accès plus lisibles\n• Petites corrections et améliorations des performances",
   "marketingUrl": "https://tuncasoftbildik.github.io/SpeedLab/",
   "supportUrl": "https://tuncasoftbildik.github.io/SpeedLab/support.html",
   "privacyPolicyUrl": "https://bot.tuncabildik.online/privacy/speedlab.html"

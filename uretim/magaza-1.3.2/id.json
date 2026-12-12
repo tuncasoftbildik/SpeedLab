@@ -1,11 +1,11 @@
 {
   "locale": "id",
-  "name": "Tes Kecepatan Internet & WiFi",
+  "name": "SpeedLab: Tes Kecepatan WiFi",
   "subtitle": "Cek Ping, Mbps & Jaringan 5G",
   "keywords": "speed,test,cepat,lemot,download,upload,latensi,jitter,router,modem,4g,lte,fiber,koneksi,ukur,meter",
   "promotionalText": "Download, upload, ping, dan jitter sekali ketuk. Langsung tahu apakah koneksimu kuat untuk 4K, video call, dan game. Gratis, tanpa akun.",
   "description": "Seberapa cepat koneksimu sebenarnya? Ukur kecepatan download, upload, ping, dan jitter dengan sekali ketuk, lalu langsung lihat apakah cukup untuk kebutuhanmu.\n\nTES KECEPATAN\n• Kecepatan download dan upload (Mbps), ping, jitter, dan packet loss\n• Grafik langsung dan speedometer ala kokpit dari 0 hingga 1000+ Mbps\n• Arti hasilmu: musik dan browsing, video HD dan 4K, kerja dari rumah, video call, game online\n• Perbandingan dengan rata-rata 10 tes terakhirmu\n• Bagikan hasil dalam kartu persegi atau format story dengan kode QR\n\nWIFI & JARINGAN\n• Nama jaringan (SSID) dan BSSID\n• Jenis koneksi: WiFi, data seluler (5G, LTE, 3G), atau kabel\n• IP lokal, IP publik, dan penyedia internetmu\n• Kesehatan koneksi dari tes terakhir: ping dan jitter sekilas\n\nRIWAYAT & LAPORAN\n• Riwayat tes tanpa batas dengan grafik harian, mingguan, dan bulanan\n• Filter berdasarkan WiFi, data seluler, atau operator\n• Geser untuk hapus; ekspor semua data ke CSV atau rentang tertentu ke PDF\n\nLAINNYA\n• Widget layar utama ukuran kecil, sedang, dan besar\n• Tema gelap, terang, atau ikuti sistem\n• Umpan balik haptik\n\n100% GRATIS\nSemua fitur terbuka untuk semua orang. Aplikasi ini didukung iklan: tanpa daftar, tanpa langganan, tanpa akun.\n\nAntarmuka aplikasi tersedia dalam bahasa Inggris dan Turki.\n\nKetentuan Penggunaan (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
-  "whatsNew": "Peningkatan stabilitas dan performa.",
+  "whatsNew": "• Kartu berbagi baru: bagikan hasilmu dengan kartu siap Instagram dan kode QR\n• Widget layar utama lebih baik: menampilkan kapan tes terakhirmu dengan tepat\n• Nama penyedia internet lebih rapi\n• Perbaikan kecil dan peningkatan performa",
   "marketingUrl": "https://tuncasoftbildik.github.io/SpeedLab/",
   "supportUrl": "https://tuncasoftbildik.github.io/SpeedLab/support.html",
   "privacyPolicyUrl": "https://bot.tuncabildik.online/privacy/speedlab.html"

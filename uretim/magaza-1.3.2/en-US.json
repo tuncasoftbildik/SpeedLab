@@ -1,11 +1,11 @@
 {
   "locale": "en-US",
-  "name": "Speed Test: Internet & WiFi",
+  "name": "SpeedLab: Internet Speed Test",
   "subtitle": "Ping, Jitter & Network Meter",
   "keywords": "checker,mbps,download,upload,latency,bandwidth,broadband,5g,lte,fiber,router,connection,analyzer",
   "promotionalText": "Download, upload, ping and jitter in one tap. See instantly whether your connection handles 4K, video calls and gaming. Completely free, no account needed.",
   "description": "How fast is your connection, really? Measure download, upload, ping and jitter in one tap, and see right away whether it is good enough for what you do.\n\nSPEED TEST\n• Download and upload speed (Mbps), ping, jitter and packet loss\n• Live flow graph and a 0–1000+ Mbps cockpit gauge while the test runs\n• What your result means: music and browsing, HD and 4K streaming, working from home, video calls, gaming\n• How today compares with the average of your last 10 tests\n• Share your result as a square or story card with a QR code\n\nWIFI & NETWORK\n• Network name (SSID) and BSSID\n• Connection type: WiFi, cellular (5G, LTE, 3G) or wired\n• Local IP, public IP and your internet provider\n• Connection health from your latest test: ping and jitter at a glance\n\nHISTORY & REPORTS\n• Unlimited test history with day, week and month charts\n• Filter by WiFi, mobile data or carrier\n• Swipe to delete; export everything to CSV or a chosen range to PDF\n\nMORE\n• Home Screen widget in small, medium and large: your latest result always in view\n• Dark, light or system theme\n• Smooth haptic feedback\n\n100% FREE\nEvery feature is available to everyone. The app is supported by ads: no sign-up, no subscription, no account.\n\nTerms of Use (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
-  "whatsNew": "Stability and performance improvements.",
+  "whatsNew": "• New share card: post your result with an Instagram-ready card and QR code\n• Improved home screen widget: shows exactly when your last test ran\n• Cleaner internet provider names\n• Small fixes and performance improvements",
   "marketingUrl": "https://tuncasoftbildik.github.io/SpeedLab/",
   "supportUrl": "https://tuncasoftbildik.github.io/SpeedLab/support.html",
   "privacyPolicyUrl": "https://bot.tuncabildik.online/privacy/speedlab.html"
