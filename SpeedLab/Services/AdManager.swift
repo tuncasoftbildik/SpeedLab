@@ -95,18 +95,20 @@ class AdManager: NSObject, ObservableObject {
     }
 
     /// Test bitince çağrılır; her test değil, sıklık sınırı dolunca gösterir.
-    func showInterstitialIfNeeded() {
-        guard adsReady else { return }
+    /// Reklam bu çağrıda gösterildiyse true döner (puan isteği o sefer atlanır).
+    @discardableResult
+    func showInterstitialIfNeeded() -> Bool {
+        guard adsReady else { return false }
         testsSinceLastInterstitial += 1
         let enoughTests = testsSinceLastInterstitial >= Self.interstitialEveryNTests
         let enoughTime = lastInterstitialAt.map { Date().timeIntervalSince($0) >= Self.interstitialMinInterval } ?? true
-        guard enoughTests, enoughTime else { return }
+        guard enoughTests, enoughTime else { return false }
 
         guard let ad = interstitialAd else {
             loadInterstitial()
-            return
+            return false
         }
-        guard let root = Self.rootViewController() else { return }
+        guard let root = Self.rootViewController() else { return false }
         ad.present(fromRootViewController: root)
 
         testsSinceLastInterstitial = 0
@@ -114,5 +116,6 @@ class AdManager: NSObject, ObservableObject {
         interstitialAd = nil
         interstitialReady = false
         loadInterstitial()
+        return true
     }
 }

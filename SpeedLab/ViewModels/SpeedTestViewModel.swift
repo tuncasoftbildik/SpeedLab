@@ -1,4 +1,5 @@
 import Foundation
+import StoreKit
 import SwiftUI
 import UIKit
 
@@ -25,8 +26,19 @@ class SpeedTestViewModel: ObservableObject {
     /// Bitiş → kartlar → interstitial zamanlaması (spec: 0.8 sn + 1.5 sn). Testlerde kısaltılır.
     var cardsDelayNs: UInt64 = 800_000_000
     var interstitialDelayNs: UInt64 = 1_500_000_000
-    /// Reklam sunumu; testlerde sayaçla değiştirilir.
-    var presentInterstitial: () -> Void = { AdManager.shared.showInterstitialIfNeeded() }
+    /// Reklam sunumu; gösterildiyse true döner. Testlerde sayaçla değiştirilir.
+    var presentInterstitial: () -> Bool = { AdManager.shared.showInterstitialIfNeeded() }
+    /// Puan isteği sayaçları; testlerde ayrı UserDefaults suite'i verilir.
+    var reviewStore = ReviewPromptStore()
+    var appVersion: String = ReviewPromptStore.currentAppVersion
+    var now: () -> Date = { Date() }
+    /// StoreKit puan penceresi (sistem kendi kotasını da uygular). Testlerde sayaçla değiştirilir.
+    var requestReview: () -> Void = {
+        let scene = UIApplication.shared.connectedScenes
+            .compactMap { $0 as? UIWindowScene }
+            .first { $0.activationState == .foregroundActive }
+        if let scene { AppStore.requestReview(in: scene) }
+    }
 
     /// Her testin koşu kimliği: bitiş dizisi (kartlar, reklam) yalnız kendi koşusu hâlâ güncelse ilerler.
     private var runID = UUID()
@@ -35,14 +47,34 @@ class SpeedTestViewModel: ObservableObject {
     func beginRun() -> UUID { runID = UUID(); return runID }
     func invalidateRun() { runID = UUID() }
 
-    /// İbre bekler → kartlar kayar → interstitial. Yeni test başladıysa ya da faz değiştiyse sessizce çıkar.
+    /// İbre bekler → kartlar kayar → interstitial ya da puan isteği (ikisi aynı anda asla).
+    /// Yeni test başladıysa ya da faz değiştiyse sessizce çıkar.
     func finishPresentation(runID id: UUID) async {
         try? await Task.sleep(nanoseconds: cardsDelayNs)
         guard id == runID, phase == .completed else { return }
         withAnimation(.spring(response: 0.35, dampingFraction: 0.8)) { showResultCards = true }
         try? await Task.sleep(nanoseconds: interstitialDelayNs)
         guard id == runID, phase == .completed else { return }
-        presentInterstitial()
+        let adShown = presentInterstitial()
+        requestReviewIfAppropriate(interstitialShown: adShown)
+    }
+
+    /// Kuralı (ReviewPromptPolicy) son sonuca uygular; uygunsa isteği kaydedip gösterir.
+    func requestReviewIfAppropriate(interstitialShown: Bool) {
+        guard let result = lastResult else { return }
+        let succeeded = ReviewPromptPolicy.isSuccessful(
+            downloadMbps: result.downloadSpeed, uploadMbps: result.uploadSpeed)
+        let at = now()
+        guard ReviewPromptPolicy.shouldPrompt(
+            state: reviewStore.state,
+            testSucceeded: succeeded,
+            downloadMbps: result.downloadSpeed,
+            interstitialShown: interstitialShown,
+            appVersion: appVersion,
+            now: at
+        ) else { return }
+        reviewStore.recordPrompt(version: appVersion, at: at)
+        requestReview()
     }
 
     private let speedService = SpeedTestService()
@@ -153,6 +185,9 @@ class SpeedTestViewModel: ObservableObject {
         )
         lastResult = result
         historyService.save(result)
+        if ReviewPromptPolicy.isSuccessful(downloadMbps: result.downloadSpeed, uploadMbps: result.uploadSpeed) {
+            reviewStore.recordSuccessfulTest()
+        }
         isRunning = false
 
         // İbre son değerde bekler → kartlar kayar → interstitial (sıklık sınırlı); yeni dokunuş gelirse iptal.

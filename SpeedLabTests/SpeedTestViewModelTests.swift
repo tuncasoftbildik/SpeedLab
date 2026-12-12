@@ -8,7 +8,10 @@ final class SpeedTestViewModelTests: XCTestCase {
         vm.cardsDelayNs = 20_000_000
         vm.interstitialDelayNs = 20_000_000
         var count = 0
-        vm.presentInterstitial = { count += 1 }
+        vm.presentInterstitial = { count += 1; return true }
+        let suite = "SpeedTestViewModelTests.\(UUID().uuidString)"
+        vm.reviewStore = ReviewPromptStore(defaults: UserDefaults(suiteName: suite)!)
+        vm.requestReview = {}
         return (vm, { count })
     }
 
