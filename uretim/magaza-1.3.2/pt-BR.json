@@ -1,0 +1,12 @@
+{
+  "locale": "pt-BR",
+  "name": "Teste de Velocidade e Wi-Fi",
+  "subtitle": "Medir internet, ping e 5G",
+  "keywords": "medidor,megas,mbps,download,upload,latencia,jitter,fibra,roteador,rede,conexao,banda,4g,lte,net",
+  "promotionalText": "Download, upload, ping e jitter com um toque. Veja na hora se sua conexão aguenta 4K, chamadas de vídeo e jogos. Totalmente grátis, sem conta.",
+  "description": "Qual é a velocidade real da sua internet? Meça download, upload, ping e jitter com um toque e veja na hora se dá conta do que você precisa.\n\nTESTE DE VELOCIDADE\n• Velocidade de download e upload (Mbps), ping, jitter e perda de pacotes\n• Gráfico ao vivo e medidor estilo painel de 0 a mais de 1000 Mbps\n• O que o resultado significa: música e navegação, vídeo HD e 4K, home office, chamadas de vídeo, jogos online\n• Comparação com a média dos seus últimos 10 testes\n• Compartilhe o resultado em um card quadrado ou de story com QR code\n\nWI-FI E REDE\n• Nome da rede (SSID) e BSSID\n• Tipo de conexão: Wi-Fi, dados móveis (5G, LTE, 3G) ou cabo\n• IP local, IP público e seu provedor de internet\n• Saúde da conexão a partir do último teste: ping e jitter num relance\n\nHISTÓRICO E RELATÓRIOS\n• Histórico ilimitado com gráficos por dia, semana e mês\n• Filtre por Wi-Fi, dados móveis ou operadora\n• Deslize para apagar; exporte tudo em CSV ou um período em PDF\n\nE MAIS\n• Widget para a Tela de Início nos tamanhos pequeno, médio e grande\n• Tema escuro, claro ou do sistema\n• Resposta tátil\n\n100% GRÁTIS\nTodos os recursos são liberados para todos. O app é mantido por anúncios: sem cadastro, sem assinatura, sem conta.\n\nA interface do app está disponível em inglês e turco.\n\nTermos de uso (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+  "whatsNew": "Melhorias de estabilidade e desempenho.",
+  "marketingUrl": "https://tuncasoftbildik.github.io/SpeedLab/",
+  "supportUrl": "https://tuncasoftbildik.github.io/SpeedLab/support.html",
+  "privacyPolicyUrl": "https://bot.tuncabildik.online/privacy/speedlab.html"
+}
