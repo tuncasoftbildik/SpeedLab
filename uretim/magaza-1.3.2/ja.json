@@ -1,0 +1,12 @@
+{
+  "locale": "ja",
+  "name": "スピードテスト：回線速度とWiFi",
+  "subtitle": "ネット速度・Ping・5Gを計測",
+  "keywords": "速度測定,通信速度,光回線,ルーター,ワイファイ,遅延,ジッター,ダウンロード,アップロード,4G,LTE,ポケットWiFi,スマホ,インターネット",
+  "promotionalText": "ワンタップでダウンロード・アップロード・Ping・ジッターを計測。4K動画やビデオ通話、ゲームが快適かすぐにわかります。完全無料、アカウント不要。",
+  "description": "あなたの回線、本当はどれくらい速い？ワンタップでダウンロード・アップロード速度、Ping、ジッターを計測。その速度で何が快適にできるかもすぐにわかります。\n\nスピードテスト\n• ダウンロード／アップロード速度（Mbps）、Ping、ジッター、パケットロス\n• 計測中はリアルタイムのグラフと、0〜1000Mbps超のコックピット風メーター\n• 結果の目安：音楽・Web閲覧、HD／4K動画、在宅ワーク、ビデオ通話、オンラインゲーム\n• 直近10回の平均と比べて今日は速い？遅い？\n• 結果はQRコード付きのカード（正方形／ストーリー）でシェア\n\nWi-Fiとネットワーク\n• 接続中のネットワーク名（SSID）とBSSID\n• 接続の種類：Wi-Fi、モバイル通信（5G・LTE・3G）、有線\n• ローカルIP、グローバルIP、プロバイダ\n• 最新の計測から見る接続の状態：Pingとジッターをひと目で\n\n履歴とレポート\n• 計測履歴は無制限、日・週・月のグラフで推移を確認\n• Wi-Fi、モバイルデータ、キャリアで絞り込み\n• スワイプで削除。全履歴はCSV、期間を選んでPDFに書き出し\n\nその他\n• ホーム画面ウィジェット（小・中・大）\n• ダーク／ライト／システム設定に合わせたテーマ\n• 触覚フィードバック\n\n完全無料\nすべての機能を誰でも使えます。広告で運営しているため、登録・サブスク・アカウントは不要です。\n\nアプリの表示言語は英語とトルコ語です。\n\n利用規約（EULA）: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+  "whatsNew": "安定性とパフォーマンスを改善しました。",
+  "marketingUrl": "https://tuncasoftbildik.github.io/SpeedLab/",
+  "supportUrl": "https://tuncasoftbildik.github.io/SpeedLab/support.html",
+  "privacyPolicyUrl": "https://bot.tuncabildik.online/privacy/speedlab.html"
+}
