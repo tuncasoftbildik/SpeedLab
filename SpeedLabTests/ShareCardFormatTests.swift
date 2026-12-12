@@ -15,10 +15,6 @@ final class ShareCardFormatTests: XCTestCase {
         XCTAssertEqual(AppStoreLink.url, "https://apps.apple.com/app/id6761667861")
     }
 
-    func test_playStoreURL() {
-        XCTAssertEqual(PlayStoreLink.url, "https://play.google.com/store/apps/details?id=com.vialab.speedlab")
-    }
-
     func test_portraitIsDefaultFirst() {
         XCTAssertEqual(ShareCardFormat.allCases.first, .portrait)
     }
@@ -39,12 +35,13 @@ final class ShareCardFormatTests: XCTestCase {
         XCTAssertEqual(ShareCardText.footer(connection: "Wi-Fi", isp: " ", date: "Dec 13, 2026"), "Wi-Fi · Dec 13, 2026")
     }
 
-    func test_captionTurkishHasBothStoreLinks() {
+    func test_captionTurkishHasAppStoreLinkOnly() {
         let c = ShareCardText.caption(download: 85.54, upload: 20.1, ping: 23.4, language: .tr)
         XCTAssertTrue(c.hasPrefix("SpeedLab ile ölçtüm: ↓ 85.5 Mbps · ↑ 20.1 Mbps · 23 ms"))
         XCTAssertTrue(c.contains("Sen de ölç:"))
-        XCTAssertTrue(c.contains("iPhone: https://apps.apple.com/app/id6761667861"))
-        XCTAssertTrue(c.contains("Android: https://play.google.com/store/apps/details?id=com.vialab.speedlab"))
+        XCTAssertTrue(c.contains("https://apps.apple.com/app/id6761667861"))
+        XCTAssertFalse(c.contains("Android"))
+        XCTAssertFalse(c.contains("play.google.com"))
     }
 
     func test_captionEnglish() {

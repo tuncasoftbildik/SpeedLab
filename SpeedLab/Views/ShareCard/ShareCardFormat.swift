@@ -5,10 +5,6 @@ enum AppStoreLink {
     static let url = "https://apps.apple.com/app/id6761667861"
 }
 
-enum PlayStoreLink {
-    static let url = "https://play.google.com/store/apps/details?id=com.vialab.speedlab"
-}
-
 enum ShareCardFormat: String, CaseIterable, Identifiable {
     case portrait
     case square
@@ -64,7 +60,7 @@ enum ShareCardText {
     static func mbps(_ v: Double) -> String { String(format: "%.1f", v) }
     static func ms(_ v: Double) -> String { String(format: "%.0f", v) }
 
-    /// Paylaşım metni: sonuç özeti + iki mağaza bağlantısı.
+    /// Paylaşım metni: sonuç özeti + App Store bağlantısı (2.3.10: başka platform adı yok).
     static func caption(download: Double, upload: Double, ping: Double, language: AppLanguage) -> String {
         let tr = language == .tr
         let head = tr ? "SpeedLab ile ölçtüm" : "Measured with SpeedLab"
@@ -72,8 +68,7 @@ enum ShareCardText {
         return """
         \(head): ↓ \(mbps(download)) Mbps · ↑ \(mbps(upload)) Mbps · \(ms(ping)) ms
         \(cta)
-        iPhone: \(AppStoreLink.url)
-        Android: \(PlayStoreLink.url)
+        \(AppStoreLink.url)
         """
     }
 }
