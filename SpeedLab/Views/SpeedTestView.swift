@@ -176,7 +176,20 @@ struct SpeedTestView: View {
     }
 
     /// "Superonline Iletisim Hizmetleri A.S." → "Superonline Iletisim"
+    /// Bilinen Türk operatörleri (ipinfo adları ASCII gelir: "Turkcell Iletisim...") → marka adı. Sıra önemli.
+    static let knownISPs: [(match: [String], name: String)] = [
+        (["superonline"], "Superonline"),
+        (["turkcell"], "Turkcell"),
+        (["vodafone"], "Vodafone"),
+        (["ttnet", "turk telekom", "türk telekom", "turk telekomunikasyon", "türk telekomünikasyon"], "Türk Telekom"),
+        (["turknet"], "TurkNet"),
+        (["turksat", "türksat", "kablonet"], "Türksat Kablo"),
+        (["millenicom"], "Millenicom"),
+    ]
+
     static func shortISP(_ isp: String) -> String {
+        let lower = isp.lowercased()
+        if let known = knownISPs.first(where: { $0.match.contains(where: lower.contains) }) { return known.name }
         let drop: Set<String> = ["a.s.", "a.ş.", "as", "aş", "inc.", "inc", "ltd.", "ltd", "llc", "gmbh", "sa", "s.a."]
         let words = isp.split(separator: " ").map(String.init).filter { !drop.contains($0.lowercased()) }
         return words.prefix(2).joined(separator: " ")

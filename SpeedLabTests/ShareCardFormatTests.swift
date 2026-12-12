@@ -52,4 +52,13 @@ final class ShareCardFormatTests: XCTestCase {
         XCTAssertTrue(c.hasPrefix("Measured with SpeedLab: ↓ 0.5 Mbps · ↑ 0.2 Mbps · 120 ms"))
         XCTAssertTrue(c.contains("Test yours:"))
     }
+
+    func testShortISPKnownTurkishOperators() {
+        XCTAssertEqual(SpeedTestView.shortISP("Turkcell Iletisim Hizmetleri A.S."), "Turkcell")
+        XCTAssertEqual(SpeedTestView.shortISP("Superonline Iletisim Hizmetleri A.S."), "Superonline")
+        XCTAssertEqual(SpeedTestView.shortISP("TTNet A.S."), "Türk Telekom")
+        XCTAssertEqual(SpeedTestView.shortISP("Turk Telekomunikasyon Anonim Sirketi"), "Türk Telekom")
+        XCTAssertEqual(SpeedTestView.shortISP("Vodafone Net Iletisim Hizmetleri"), "Vodafone")
+        XCTAssertEqual(SpeedTestView.shortISP("Comcast Cable Inc."), "Comcast Cable")
+    }
 }
