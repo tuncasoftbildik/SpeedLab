@@ -48,6 +48,7 @@ struct SpeedTestView: View {
             }
         }
         .confirmationDialog(loc.t("share_format_title"), isPresented: $showShareFormatDialog, titleVisibility: .visible) {
+            Button(loc.t("share_format_portrait")) { presentShare(format: .portrait) }
             Button(loc.t("share_format_square")) { presentShare(format: .square) }
             Button(loc.t("share_format_story")) { presentShare(format: .story) }
             Button("İptal / Cancel", role: .cancel) {}
@@ -202,12 +203,13 @@ struct SpeedTestView: View {
     @MainActor
     private func presentShare(format: ShareCardFormat) {
         guard let result = vm.lastResult else { return }
-        let caption = """
-        \(loc.t("share_caption")): \(String(format: "%.1f", result.downloadSpeed)) Mbps ↓
-        \(AppStoreLink.url)
-        """
+        let caption = ShareCardText.caption(download: result.downloadSpeed, upload: result.uploadSpeed,
+                                            ping: result.ping, language: loc.language)
+        // Telsiz türü (5G/LTE) kayıtta yok; sonuç hâlâ aynı hücresel bağlantıdaysa canlı değeri kullan.
+        let radio = (vm.connectionKind == .cellular && result.effectiveKind == .cellular) ? vm.networkInfo.radioTech : nil
+        let connection = ShareCardText.connectionLabel(kind: result.effectiveKind, radioTech: radio, language: loc.language)
         var items: [Any] = [caption]
-        if let image = ShareCardRenderer.render(result: result, format: format) {
+        if let image = ShareCardRenderer.render(result: result, format: format, connectionLabel: connection) {
             items.insert(image, at: 0)
         }
         ShareSheet.present(items: items)

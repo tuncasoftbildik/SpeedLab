@@ -3,6 +3,8 @@ import SwiftUI
 struct ShareCardView: View {
     let result: SpeedTestResult
     let format: ShareCardFormat
+    /// "Wi-Fi" / "5G" / "4G"…; nil ise kayıttaki türden türetilir.
+    var connectionLabel: String? = nil
 
     private let loc = LocalizationService.shared
 
@@ -67,8 +69,10 @@ struct ShareCardView: View {
 
             Spacer(minLength: 20)
 
-            // Footer: ISP · date
-            Text(result.isp.isEmpty ? dateText : "\(result.isp) · \(dateText)")
+            // Footer: bağlantı · ISP · tarih (IP/SSID karta girmez)
+            Text(footerText)
+                .lineLimit(1)
+                .minimumScaleFactor(0.6)
                 .font(.system(size: 30, weight: .medium))
                 .foregroundColor(.npBrandTextSecondary)
 
@@ -90,10 +94,24 @@ struct ShareCardView: View {
                     .foregroundColor(.npCyan)
             }
         }
-        .padding(.vertical, format == .story ? 140 : 80)
+        .padding(.vertical, verticalPadding)
         .padding(.horizontal, 80)
         .frame(width: format.pointSize.width, height: format.pointSize.height)
         .background(Color.npBrandBackground)
+    }
+
+    private var verticalPadding: CGFloat {
+        switch format {
+        case .story:    return 140
+        case .portrait: return 100
+        case .square:   return 80
+        }
+    }
+
+    private var footerText: String {
+        let conn = connectionLabel
+            ?? ShareCardText.connectionLabel(kind: result.effectiveKind, radioTech: nil, language: loc.language)
+        return ShareCardText.footer(connection: conn, isp: SpeedTestView.shortISP(result.isp), date: dateText)
     }
 
     private func metric(symbol: String, value: String, label: String, color: Color) -> some View {

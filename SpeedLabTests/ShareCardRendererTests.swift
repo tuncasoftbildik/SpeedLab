@@ -47,4 +47,12 @@ extension ShareCardRendererTests {
         let image = try XCTUnwrap(ShareCardRenderer.render(result: r, format: .square))
         try XCTUnwrap(image.pngData()).write(to: URL(fileURLWithPath: "/tmp/speedlab-sharecard.png"))
     }
+
+    /// Gözle inceleme: 4:5 dikey kart (bağlantı + operatör, IP yok) /tmp'ye yazılır.
+    func test_renderPortraitCardForReview() throws {
+        let r = SpeedTestResult(downloadSpeed: 85.5, uploadSpeed: 20.1, ping: 23, jitter: 4.1, ssid: "Ev", isp: "Turkcell Iletisim Hizmetleri A.S.", ipAddress: "1.2.3.4", connectionType: "cellular")
+        let image = try XCTUnwrap(ShareCardRenderer.render(result: r, format: .portrait, connectionLabel: "5G"))
+        XCTAssertEqual(image.size.height * image.scale, 1350, accuracy: 1)
+        try XCTUnwrap(image.pngData()).write(to: URL(fileURLWithPath: "/tmp/speedlab-sharecard-portrait.png"))
+    }
 }

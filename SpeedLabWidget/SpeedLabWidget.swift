@@ -15,7 +15,8 @@ struct SpeedProvider: TimelineProvider {
         completion(currentEntry())
     }
     func getTimeline(in context: Context, completion: @escaping (Timeline<SpeedEntry>) -> Void) {
-        completion(Timeline(entries: [currentEntry()], policy: .never))
+        // Göreli zaman ("5 dk önce") giriş anında yazılır; .never ile hep "şimdi" kalıyordu. 30 dk'da bir tazele.
+        completion(Timeline(entries: [currentEntry()], policy: .after(Date().addingTimeInterval(30 * 60))))
     }
     private func currentEntry() -> SpeedEntry {
         let store = SharedStore()

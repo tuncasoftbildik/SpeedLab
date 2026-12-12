@@ -135,9 +135,10 @@ class LocalizationService: ObservableObject {
         "widget_recent": ["tr": "Son testler", "en": "Recent"],
 
         // Share card
-        "share_cta": ["tr": "Sen de ölç →", "en": "Test yours →"],
+        "share_cta": ["tr": "SpeedLab ile ölç →", "en": "Test with SpeedLab →"],
         "share_caption": ["tr": "SpeedLab ile ölçtüm", "en": "Measured with SpeedLab"],
         "share_format_title": ["tr": "Kart formatı", "en": "Card format"],
+        "share_format_portrait": ["tr": "Dikey (4:5)", "en": "Portrait (4:5)"],
         "share_format_square": ["tr": "Kare", "en": "Square"],
         "share_format_story": ["tr": "Story", "en": "Story"],
         "quality_excellent": ["tr": "Mükemmel", "en": "Excellent"],
