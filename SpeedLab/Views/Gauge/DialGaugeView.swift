@@ -64,7 +64,10 @@ struct DialGaugeView: View {
         }
         .frame(width: Self.width, height: Self.height)
         .onChange(of: speed) { s in
-            withAnimation(.spring(response: 0.45, dampingFraction: 0.65)) { animated = GaugeScale.fraction(s) }
+            // Canlı değer ~0,2 sn'de bir gelir (yumuşatılmış). Neredeyse kritik sönümlü yay hedef değişince
+            // hızını koruyarak yeniden hedefler: ibre akar, her güncellemede taşıp geri sekmez.
+            // Faz sonunda sonuca da aynı yayla kısa bir oturuşla varır.
+            withAnimation(.spring(response: 0.4, dampingFraction: 0.85)) { animated = GaugeScale.fraction(s) }
         }
         .onChange(of: phase) { p in
             if p == .idle || p == .testingUpload || p == .preparingUpload {

@@ -82,6 +82,31 @@ class SpeedTestViewModel: ObservableObject {
         requestReview()
     }
 
+    /// İbre ve büyük rakam için yumuşatıcı; her faz başında sıfırlanır. Grafik ham örnekleri alır.
+    private var gaugeSmoother = GaugeSmoother()
+
+    /// Canlı ölçüm bildirimini uygular: grafik (örnek tamponu) HAM değeri, ibre ve büyük rakam
+    /// yumuşatılmış değeri alır. Yalnız ilgili faz sürüyorsa işlenir; faz bittikten sonra gelen
+    /// gecikmiş bildirim, ekrana oturmuş sonucu ezmez.
+    func applyLiveSample(_ sample: TransferProgress, upload: Bool) {
+        guard phase == (upload ? .testingUpload : .testingDownload) else { return }
+        let smoothed = gaugeSmoother.update(sample: sample.mbps, at: sample.timestamp,
+                                            transferElapsed: sample.transferElapsed)
+        withAnimation(.easeOut(duration: 0.25)) {
+            if upload {
+                progress = 0.6 + sample.progress * 0.35
+                uploadSpeed = smoothed
+                uploadSamples.append(sample.mbps)
+            } else {
+                progress = 0.2 + sample.progress * 0.4
+                downloadSpeed = smoothed
+                downloadSamples.append(sample.mbps)
+            }
+            currentSpeed = smoothed
+            gaugeValue = GaugeScale.fraction(smoothed)
+        }
+    }
+
     private let speedService = SpeedTestService()
     private let networkService = NetworkService()
     private let historyService = HistoryService()
@@ -124,17 +149,9 @@ class SpeedTestViewModel: ObservableObject {
         // 2. Download testi
         phase = .testingDownload
         haptic(.light)
-        let dl = await speedService.measureDownload { [weak self] p, speed in
-            Task { @MainActor in
-                guard let self else { return }
-                withAnimation(.easeInOut(duration: 0.15)) {
-                    self.progress = 0.2 + p * 0.4
-                    self.currentSpeed = speed
-                    self.downloadSpeed = speed
-                    self.gaugeValue = GaugeScale.fraction(speed)
-                    self.downloadSamples.append(speed)
-                }
-            }
+        gaugeSmoother.reset()
+        let dl = await speedService.measureDownload { [weak self] sample in
+            Task { @MainActor in self?.applyLiveSample(sample, upload: false) }
         }
         withAnimation(.spring(response: 0.5)) {
             downloadSpeed = dl
@@ -146,22 +163,14 @@ class SpeedTestViewModel: ObservableObject {
         // 3. Upload testi
         phase = .testingUpload
         haptic(.light)
+        gaugeSmoother.reset()
         withAnimation(.easeInOut(duration: 0.2)) {
             gaugeValue = 0
             currentSpeed = 0
         }
 
-        let ul = await speedService.measureUpload { [weak self] p, speed in
-            Task { @MainActor in
-                guard let self else { return }
-                withAnimation(.easeInOut(duration: 0.15)) {
-                    self.progress = 0.6 + p * 0.35
-                    self.currentSpeed = speed
-                    self.uploadSpeed = speed
-                    self.gaugeValue = GaugeScale.fraction(speed)
-                    self.uploadSamples.append(speed)
-                }
-            }
+        let ul = await speedService.measureUpload { [weak self] sample in
+            Task { @MainActor in self?.applyLiveSample(sample, upload: true) }
         }
         withAnimation(.spring(response: 0.5)) {
             uploadSpeed = ul
@@ -217,5 +226,6 @@ class SpeedTestViewModel: ObservableObject {
         packetLoss = nil
         downloadSamples.reset()
         uploadSamples.reset()
+        gaugeSmoother.reset()
     }
 }

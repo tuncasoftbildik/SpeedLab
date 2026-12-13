@@ -1,5 +1,17 @@
 import Foundation
 
+/// Ölçüm sırasında canlı bildirim: faz ilerlemesi, ham anlık hız ve yumuşatıcının ihtiyaç duyduğu zamanlar.
+struct TransferProgress {
+    /// Fazın ilerlemesi (0-1).
+    let progress: Double
+    /// Ham anlık hız (Mbps).
+    let mbps: Double
+    /// Örneğin alındığı an (CFAbsoluteTime, sn).
+    let timestamp: TimeInterval
+    /// Geçerli aktarımın (dosyanın) başından beri geçen süre (sn).
+    let transferElapsed: TimeInterval
+}
+
 class SpeedTestService {
     private let pingURL = "https://speed.cloudflare.com/__down?bytes=0"
 
@@ -46,8 +58,8 @@ class SpeedTestService {
     }
 
     // MARK: - Download Test
-    // progressHandler: (ilerleme 0-1, anlık hız Mbps)
-    func measureDownload(progressHandler: @escaping (Double, Double) -> Void) async -> Double {
+    // progressHandler: her ≥0,2 sn pencerede ilerleme + ham anlık hız
+    func measureDownload(progressHandler: @escaping (TransferProgress) -> Void) async -> Double {
         var speeds: [Double] = []
 
         for (index, test) in downloadTests.enumerated() {
@@ -82,7 +94,8 @@ class SpeedTestService {
                         let subProgress = min(Double(totalBytes) / Double(test.expectedBytes), 1.0)
                         let totalProgress = baseProgress + subProgress / Double(downloadTests.count)
 
-                        progressHandler(min(totalProgress, 1.0), currentSpeed)
+                        progressHandler(TransferProgress(progress: min(totalProgress, 1.0), mbps: currentSpeed,
+                                                         timestamp: now, transferElapsed: now - start))
                     }
                 }
 
@@ -104,8 +117,9 @@ class SpeedTestService {
     }
 
     // MARK: - Upload Test
-    // progressHandler: (ilerleme 0-1, anlık hız Mbps)
-    func measureUpload(progressHandler: @escaping (Double, Double) -> Void) async -> Double {
+    // progressHandler: yükleme sürerken ≥0,2 sn aralıkla canlı bildirim (o ana dek gönderilen bayt / süre),
+    // her dosya bitince de o dosyanın ortalama hızı. Sonuç yöntemi değişmedi: dosya hızlarının en yükseği.
+    func measureUpload(progressHandler: @escaping (TransferProgress) -> Void) async -> Double {
         let sizes = [500_000, 1_000_000, 2_000_000]
         var speeds: [Double] = []
 
@@ -119,18 +133,32 @@ class SpeedTestService {
             request.timeoutInterval = 30
 
             let start = CFAbsoluteTimeGetCurrent()
+            let live = UploadProgressDelegate(start: start) { sent, expected, now in
+                // Gönderilen bayt/süre (aktarım başından ortalama): soket tamponunun ilk dolumu tek pencerede
+                // sahte bir tepe üretmesin diye pencereli değil kümülatif.
+                let elapsed = now - start
+                guard elapsed > 0 else { return }
+                let speed = Double(sent) * 8.0 / 1_000_000.0 / elapsed
+                let total = expected > 0 ? Double(expected) : Double(size)
+                let sub = min(Double(sent) / total, 1.0)
+                let progress = (Double(index) + sub) / Double(sizes.count)
+                progressHandler(TransferProgress(progress: min(progress, 1.0), mbps: speed,
+                                                 timestamp: now, transferElapsed: elapsed))
+            }
             do {
                 let config = URLSessionConfiguration.ephemeral
                 let session = URLSession(configuration: config)
-                let (_, _) = try await session.upload(for: request, from: payload)
-                let elapsed = CFAbsoluteTimeGetCurrent() - start
+                let (_, _) = try await session.upload(for: request, from: payload, delegate: live)
+                let now = CFAbsoluteTimeGetCurrent()
+                let elapsed = now - start
                 guard elapsed > 0 else { continue }
                 let megabits = Double(size) * 8.0 / 1_000_000.0
                 let speed = megabits / elapsed
                 speeds.append(speed)
 
                 let progress = Double(index + 1) / Double(sizes.count)
-                progressHandler(progress, speed)
+                progressHandler(TransferProgress(progress: progress, mbps: speed,
+                                                 timestamp: now, transferElapsed: elapsed))
 
                 session.invalidateAndCancel()
             } catch {
@@ -140,5 +168,27 @@ class SpeedTestService {
 
         guard !speeds.isEmpty else { return 0 }
         return speeds.max() ?? 0
+    }
+}
+
+/// Yükleme görevine özel temsilci: gönderilen bayt bildirimlerini ≥0,2 sn aralıkla iletir.
+/// URLSession bu çağrıları kendi seri kuyruğunda yapar.
+private final class UploadProgressDelegate: NSObject, URLSessionTaskDelegate {
+    static let minInterval: TimeInterval = 0.2
+
+    private let onProgress: (_ sent: Int64, _ expected: Int64, _ now: TimeInterval) -> Void
+    private var lastEmit: TimeInterval
+
+    init(start: TimeInterval, onProgress: @escaping (Int64, Int64, TimeInterval) -> Void) {
+        self.lastEmit = start
+        self.onProgress = onProgress
+    }
+
+    func urlSession(_ session: URLSession, task: URLSessionTask, didSendBodyData bytesSent: Int64,
+                    totalBytesSent: Int64, totalBytesExpectedToSend: Int64) {
+        let now = CFAbsoluteTimeGetCurrent()
+        guard now - lastEmit >= Self.minInterval else { return }
+        lastEmit = now
+        onProgress(totalBytesSent, totalBytesExpectedToSend, now)
     }
 }
