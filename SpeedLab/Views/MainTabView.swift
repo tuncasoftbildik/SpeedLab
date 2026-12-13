@@ -34,7 +34,7 @@ struct MainTabView: View {
             .tint(.npCyan)
             .id(localization.currentLanguage)
 
-            if ads.adsReady {
+            if ads.adsReady && ads.config.bannerEnabled {
                 BannerAdView()
                     .frame(height: 50)
                     .background(Color.npBackground)

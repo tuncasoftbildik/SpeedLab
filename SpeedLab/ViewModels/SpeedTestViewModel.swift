@@ -37,8 +37,13 @@ class SpeedTestViewModel: ObservableObject {
         let scene = UIApplication.shared.connectedScenes
             .compactMap { $0 as? UIWindowScene }
             .first { $0.activationState == .foregroundActive }
-        if let scene { AppStore.requestReview(in: scene) }
+        if let scene {
+            AppStore.requestReview(in: scene)
+            AdManager.shared.notePromptShown()
+        }
     }
+    /// Test sürüyor bilgisi (açılış reklamı test sırasında gösterilmez). Testlerde boş verilir.
+    var setTestInProgress: (Bool) -> Void = { AdManager.shared.speedTestInProgress = $0 }
 
     /// Her testin koşu kimliği: bitiş dizisi (kartlar, reklam) yalnız kendi koşusu hâlâ güncelse ilerler.
     private var runID = UUID()
@@ -93,6 +98,7 @@ class SpeedTestViewModel: ObservableObject {
     func startTest() async {
         guard !isRunning else { return }
         isRunning = true
+        setTestInProgress(true)
         let myRun = beginRun()
         resetValues()
         haptic(.medium)
@@ -192,6 +198,8 @@ class SpeedTestViewModel: ObservableObject {
 
         // İbre son değerde bekler → kartlar kayar → interstitial (sıklık sınırlı); yeni dokunuş gelirse iptal.
         await finishPresentation(runID: myRun)
+        // Bu arada yeni test başladıysa bayrak onda kalır.
+        if !isRunning { setTestInProgress(false) }
     }
 
     private func resetValues() {

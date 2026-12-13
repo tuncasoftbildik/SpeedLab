@@ -25,11 +25,20 @@ struct SpeedLabApp: App {
             }
             .preferredColorScheme(AppearanceSetting(rawValue: appearance)?.colorScheme)
             .task {
+                // Uzak reklam ayarı onay akışını beklemeden, ≈3 sn zaman aşımıyla çekilir.
+                Task { await AdManager.shared.refreshRemoteConfig() }
                 await requestATTAndConfigureAds()
             }
             .onChange(of: scenePhase) { newPhase in
-                if newPhase == .active {
+                switch newPhase {
+                case .background:
+                    AdManager.shared.appDidEnterBackground()
+                case .active:
+                    // Açılış reklamı yalnız arka plandan dönüşte; soğuk açılışta AdManager hiçbir şey yapmaz.
+                    AdManager.shared.appDidBecomeActive(onboardingDone: hasSeenOnboarding)
                     Task { await requestATTAndConfigureAds() }
+                default:
+                    break
                 }
             }
         }

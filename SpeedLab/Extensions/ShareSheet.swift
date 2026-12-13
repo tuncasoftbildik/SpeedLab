@@ -13,6 +13,7 @@ enum ShareSheet {
         av.popoverPresentationController?.sourceRect = CGRect(x: top.view.bounds.midX, y: top.view.bounds.midY, width: 0, height: 0)
         av.popoverPresentationController?.permittedArrowDirections = []
         top.present(av, animated: true)
+        AdManager.shared.noteShareSheetShown()
     }
 
     /// Veriyi geçici dosyaya yazıp paylaşır (dosya adı paylaşım sayfasında görünür).
