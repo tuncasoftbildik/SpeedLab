@@ -1,0 +1,6 @@
+{
+  "appOpenEnabled": false,
+  "interstitialEveryNTests": 3,
+  "interstitialMinSeconds": 90,
+  "bannerEnabled": true
+}
