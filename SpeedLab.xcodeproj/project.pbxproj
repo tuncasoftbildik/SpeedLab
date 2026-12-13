@@ -68,6 +68,7 @@
 		BA2C40310949190D64A4824E /* LiveFlowGraph.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9BB012544BA606015169F92 /* LiveFlowGraph.swift */; };
 		BA5FF3B44486370C49611994 /* TrackingManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C14A866FDA0FA376C7CBCE1 /* TrackingManager.swift */; };
 		BF63B4A7CF90613AAC9186E5 /* SmokeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC3660514E9FB7BFA77A1ACA /* SmokeTests.swift */; };
+		C0E64F01C3E6E3AA26D56AAC /* SpeedTestServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A4DE4DC52B9D85E103DC943 /* SpeedTestServiceTests.swift */; };
 		C4296C31873287741D8D529B /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 2D7CC123488A24C8F77C7487 /* PrivacyInfo.xcprivacy */; };
 		C648512D1BAEFBFB31AABA3E /* HistoryViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16D093D29CB962929831ED3C /* HistoryViewModel.swift */; };
 		C6848FD1096D371ED8DFDFA7 /* ShareGaugeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9D6E1170AAD16ECD3CCEECB /* ShareGaugeView.swift */; };
@@ -166,6 +167,7 @@
 		763214A0377A5CA13678E17C /* MainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabView.swift; sourceTree = "<group>"; };
 		82DBA17A483B756E07B91C7A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		881AE8AD2928C165164CF279 /* HistoryChartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryChartView.swift; sourceTree = "<group>"; };
+		8A4DE4DC52B9D85E103DC943 /* SpeedTestServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeedTestServiceTests.swift; sourceTree = "<group>"; };
 		8A7CD86E982C410EAE193304 /* DialGeometry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DialGeometry.swift; sourceTree = "<group>"; };
 		90F2FFFE1BE78D7D97924490 /* ShareCardRendererTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareCardRendererTests.swift; sourceTree = "<group>"; };
 		94F1D527ED2B6C4A8E2E1225 /* SpeedTestResultTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeedTestResultTests.swift; sourceTree = "<group>"; };
@@ -371,6 +373,7 @@
 				EC3660514E9FB7BFA77A1ACA /* SmokeTests.swift */,
 				95BEEA510923DB1B3341C1C8 /* SpeedContextTests.swift */,
 				94F1D527ED2B6C4A8E2E1225 /* SpeedTestResultTests.swift */,
+				8A4DE4DC52B9D85E103DC943 /* SpeedTestServiceTests.swift */,
 				3226B6A11F4D114B56B32151 /* SpeedTestViewModelTests.swift */,
 			);
 			path = SpeedLabTests;
@@ -598,6 +601,7 @@
 				BF63B4A7CF90613AAC9186E5 /* SmokeTests.swift in Sources */,
 				6FA40F46D917F5CE84398784 /* SpeedContextTests.swift in Sources */,
 				8026F1F6B9D6DF7C80429DA2 /* SpeedTestResultTests.swift in Sources */,
+				C0E64F01C3E6E3AA26D56AAC /* SpeedTestServiceTests.swift in Sources */,
 				C9C78A83F57A93F0AA4E7494 /* SpeedTestViewModelTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
