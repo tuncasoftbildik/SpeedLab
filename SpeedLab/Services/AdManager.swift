@@ -10,9 +10,7 @@ class AdManager: NSObject, ObservableObject, GADFullScreenContentDelegate {
     // Ad Unit IDs
     static let bannerAdUnitID = "ca-app-pub-3770969986981001/3125134660"
     static let interstitialAdUnitID = "ca-app-pub-3770969986981001/6092312428"
-    // TODO gerçek AdMob App Open birimi: şimdilik Google'ın App Open TEST kimliği.
-    // Yayın öncesi AdMob'da oluşturulan gerçek birim kimliği yalnız buraya yazılır.
-    static let appOpenAdUnitID = "ca-app-pub-3940256099942544/5575463023"
+    static let appOpenAdUnitID = "ca-app-pub-3770969986981001/4117937773"
 
     /// Uzak reklam ayarı (docs/reklam.json). Açılışta önbellek ya da gömülü varsayılanla başlar;
     /// geçiş reklamı sıklığı ve banner/açılış reklamı anahtarları buradan okunur.

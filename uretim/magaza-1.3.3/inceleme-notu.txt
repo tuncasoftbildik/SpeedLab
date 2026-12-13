@@ -1,0 +1,9 @@
+No account or login is required; every feature is free and available immediately.
+
+What's new in 1.3.3:
+1. Speed measurement: tests now run first against our own measurement server (olcum.speedlabtest.com, Istanbul). It keeps no request logs. If it is unreachable, the app falls back to Cloudflare's public speed test endpoints, as in earlier versions. The privacy policy has been updated accordingly.
+2. Smoother speed gauge animation.
+3. Remote ad settings: ad frequency (interstitial every N tests, minimum interval) is read from a static JSON file hosted on our GitHub Pages site (tuncasoftbildik.github.io/SpeedLab/reklam.json). It contains only ad display settings, no code and no feature changes.
+4. App Open ad: an AdMob App Open ad format is included in the build, but it is currently turned OFF through the remote settings above. If it is enabled later, it would only appear when the user returns to the app from the background, never on first launch and never during a test.
+
+Ads are shown only after Google UMP consent; on iOS the ATT prompt follows consent. Users can change their consent at any time in Settings > Privacy Options. "Report an inappropriate ad" is also in Settings.

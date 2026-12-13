@@ -1,0 +1,12 @@
+{
+  "locale": "es-MX",
+  "name": "Test de Velocidad WiFi",
+  "subtitle": "Mide tu internet, ping y 5G",
+  "keywords": "medidor,megas,mbps,descarga,subida,latencia,jitter,fibra,router,red,conexion,modem,4g,lte,prueba",
+  "promotionalText": "Descarga, subida, ping y jitter con un toque. Ve al instante si tu conexión aguanta 4K, videollamadas y juegos. Totalmente gratis y sin cuenta.",
+  "description": "¿Qué tan rápida es realmente tu conexión? Mide descarga, subida, ping y jitter con un toque y ve al instante si te alcanza para lo que haces.\n\nPRUEBA DE VELOCIDAD\n• Velocidad de descarga y subida (Mbps), ping, jitter y pérdida de paquetes\n• Gráfica en vivo y medidor tipo cabina de 0 a más de 1000 Mbps\n• Qué significa tu resultado: música y navegación, video HD y 4K, home office, videollamadas, juegos en línea\n• Comparación con el promedio de tus últimas 10 pruebas\n• Comparte tu resultado en tarjeta cuadrada o de historia con código QR\n\nWIFI Y RED\n• Nombre de la red (SSID) y BSSID\n• Tipo de conexión: WiFi, datos móviles (5G, LTE, 3G) o por cable\n• IP local, IP pública y tu proveedor de internet\n• Estado de la conexión según tu última prueba: ping y jitter de un vistazo\n\nHISTORIAL Y REPORTES\n• Historial ilimitado con gráficas por día, semana y mes\n• Filtra por WiFi, datos móviles u operador\n• Desliza para borrar; exporta todo a CSV o un rango a PDF\n\nY ADEMÁS\n• Widget para la pantalla de inicio en tamaño chico, mediano y grande\n• Tema oscuro, claro o del sistema\n• Respuesta háptica\n\n100% GRATIS\nTodas las funciones son para todos. La app se mantiene con anuncios: sin registro, sin suscripción y sin cuenta.\n\nLa interfaz de la app está en inglés y turco.\n\nTérminos de uso (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+  "whatsNew": "• Las pruebas usan ahora nuestro propio servidor de medición: resultados más precisos y estables\n• Velocímetro más fluido\n• Correcciones y mejoras menores",
+  "marketingUrl": "https://tuncasoftbildik.github.io/SpeedLab/",
+  "supportUrl": "https://tuncasoftbildik.github.io/SpeedLab/support.html",
+  "privacyPolicyUrl": "https://bot.tuncabildik.online/privacy/speedlab.html"
+}
